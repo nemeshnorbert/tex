@@ -10,7 +10,8 @@
         "vscode": {
             "extensions": [
                 "James-Yu.latex-workshop",
-                "vscodevim.vim"
+                "vscodevim.vim",
+                "openai.chatgpt"
             ],
             "settings": {
                 "editor.formatOnSave": false,
@@ -78,5 +79,9 @@
                 ]
             }
         }
-    }
+    },
+    "postStartCommand": [
+        "bash",
+        "/workspace/tex/.devcontainer/update-codex.sh"
+    ]
 }

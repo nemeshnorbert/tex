@@ -80,3 +80,24 @@ After building, open in VS Code or run a terminal directly:
 ```bash
 docker compose -f .docker/docker-compose.yml run --rm tex bash
 ```
+
+## Codex
+
+Rebuild the Dev Container after applying this change. The image includes
+the stable Codex CLI. Each Dev Container start checks npm for a newer
+stable version as scribbler. Run the check manually at any time:
+
+```bash
+bash /workspace/tex/.devcontainer/update-codex.sh
+codex login status
+```
+
+Sign in with ChatGPT in the Codex panel or use `codex login --device-auth`.
+VS Code manages the openai.chatgpt extension separately. Keep its automatic
+updates enabled. Check the installed version in the Dev Container extensions view.
+
+The nemeshnorbert-tex-codex Docker volume holds ~/.codex across rebuilds,
+including any file-based credentials and session history. Protect this volume
+and avoid removing it with Compose down -v. It is separate from the host home
+and the Mathematics container. The workspace still exposes the full parent
+directory and any forwarded Git credentials to tools running inside the container.

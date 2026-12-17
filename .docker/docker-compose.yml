@@ -8,5 +8,10 @@ services:
     working_dir: /workspace
     volumes:
       - ../..:/workspace
+      - tex-codex:/home/scribbler/.codex
     init: true
     command: ["sleep", "infinity"]
+
+volumes:
+  tex-codex:
+    name: nemeshnorbert-tex-codex

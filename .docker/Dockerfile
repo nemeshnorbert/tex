@@ -52,5 +52,15 @@ RUN groupmod -n scribbler ubuntu && \
     install -d -o scribbler -g scribbler /workspace/tex
 
 ENV HOME=/home/scribbler SHELL=/bin/bash LANG=C.UTF-8 TZ=Europe/Moscow
+# Use the same Node major as the Mathematics workspace.
+COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:22-bookworm-slim /usr/local/lib/node_modules/npm/ /usr/local/lib/node_modules/npm/
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+
+ENV NPM_CONFIG_PREFIX=/home/scribbler/.local
+ENV PATH=/home/scribbler/.local/bin:${PATH}
 USER scribbler
+RUN mkdir -m 700 /home/scribbler/.codex \
+    && npm install -g --no-audit --no-fund @openai/codex@latest \
+    && codex --version
 WORKDIR /workspace/tex
