@@ -27,7 +27,7 @@ files and repositories. Use a dedicated parent if you want to limit access.
 Never clone tex directly under your home directory with this configuration.
 The editor opens /workspace. Shared settings live in .devcontainer/devcontainer.json
 so the parent needs no .vscode folder. Rebuild the container after changing
-the configuration. Dictionaries remain under tex/.vscode.
+the configuration.
 
 Clone more repositories directly under ~/dev or under publications, research,
 math-notes or robotics. No rebuild is needed. Use **Git: Open Repository**
@@ -52,8 +52,7 @@ the document directory has its own .latexmkrc or latexmkrc. Keep any custom
 rules in the paper. Review unfamiliar repositories before building because
 latexmk configuration can execute code and all mounted papers are writable.
 
-The workspace includes LaTeX Workshop, Vim and LTeX+ with the original
-English dictionary, disabled rules and false positives. Update the shared
+The workspace includes LaTeX Workshop and Vim. Update the shared
 settings in .devcontainer/devcontainer.json. Document edits need no rebuild.
 
 ## Image maintenance

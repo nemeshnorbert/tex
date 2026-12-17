@@ -10,7 +10,6 @@
         "vscode": {
             "extensions": [
                 "James-Yu.latex-workshop",
-                "ltex-plus.vscode-ltex-plus",
                 "vscodevim.vim"
             ],
             "settings": {
@@ -76,22 +75,7 @@
                     "research",
                     "math-notes",
                     "robotics"
-                ],
-                "ltex.dictionary": {
-                    "en-US": [
-                        ":/workspace/tex/.vscode/ltex.dictionary.en-US.txt"
-                    ]
-                },
-                "ltex.hiddenFalsePositives": {
-                    "en-US": [
-                        ":/workspace/tex/.vscode/ltex.hiddenFalsePositives.en-US.txt"
-                    ]
-                },
-                "ltex.disabledRules": {
-                    "en-US": [
-                        ":/workspace/tex/.vscode/ltex.disabledRules.en-US.txt"
-                    ]
-                }
+                ]
             }
         }
     }
