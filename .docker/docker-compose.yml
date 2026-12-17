@@ -1,0 +1,12 @@
+services:
+  tex:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nemeshnorbert/tex:local
+    user: scribbler
+    working_dir: /workspace
+    volumes:
+      - ../..:/workspace
+    init: true
+    command: ["sleep", "infinity"]

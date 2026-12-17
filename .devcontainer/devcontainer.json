@@ -1,0 +1,98 @@
+{
+    "name": "TeX",
+    "dockerComposeFile": "../.docker/docker-compose.yml",
+    "service": "tex",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "scribbler",
+    "updateRemoteUserUID": true,
+    "shutdownAction": "stopCompose",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "James-Yu.latex-workshop",
+                "ltex-plus.vscode-ltex-plus",
+                "vscodevim.vim"
+            ],
+            "settings": {
+                "editor.formatOnSave": false,
+                "editor.rulers": [
+                    80
+                ],
+                "files.eol": "\n",
+                "files.trimFinalNewlines": false,
+                "files.trimTrailingWhitespace": false,
+                "files.associations": {
+                    "*.tex": "latex"
+                },
+                "latex-workshop.latex.autoBuild.run": "onSave",
+                "latex-workshop.linting.chktex.enabled": true,
+                "latex-workshop.linting.run": "onType",
+                "latex-workshop.latex.outDir": "./out",
+                "latex-workshop.latex.clean.subfolder.enabled": true,
+                "latex-workshop.latex.autoClean.run": "onBuilt",
+                "latex-workshop.formatting.latexindent.args": [
+                    "-c",
+                    "%DIR%/",
+                    "%TMPFILE%",
+                    "-y",
+                    "defaultIndent: '    '"
+                ],
+                "latex-workshop.view.pdf.viewer": "tab",
+                "latex-workshop.linting.chktex.exec.args": [
+                    "-wall",
+                    "-n22",
+                    "-n30",
+                    "-e16",
+                    "-n44",
+                    "-n45",
+                    "-n46",
+                    "-q"
+                ],
+                "latex-workshop.latex.recipes": [
+                    {
+                        "name": "TeX (latexmk)",
+                        "tools": [
+                            "latexmk"
+                        ]
+                    }
+                ],
+                "latex-workshop.latex.tools": [
+                    {
+                        "name": "latexmk",
+                        "command": "bash",
+                        "args": [
+                            "/workspace/tex/.devcontainer/build.sh",
+                            "%DOC_EXT%"
+                        ]
+                    }
+                ],
+                "workbench.panel.defaultLocation": "bottom",
+                "workbench.settings.editor": "json",
+                "git.autoRepositoryDetection": true,
+                "git.repositoryScanMaxDepth": 2,
+                "git.scanRepositories": [
+                    "tex",
+                    "publications",
+                    "research",
+                    "math-notes",
+                    "robotics"
+                ],
+                "ltex.dictionary": {
+                    "en-US": [
+                        ":/workspace/tex/.vscode/ltex.dictionary.en-US.txt"
+                    ]
+                },
+                "ltex.hiddenFalsePositives": {
+                    "en-US": [
+                        ":/workspace/tex/.vscode/ltex.hiddenFalsePositives.en-US.txt"
+                    ]
+                },
+                "ltex.disabledRules": {
+                    "en-US": [
+                        ":/workspace/tex/.vscode/ltex.disabledRules.en-US.txt"
+                    ]
+                }
+            }
+        }
+    }
+}
